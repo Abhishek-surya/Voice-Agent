@@ -1,0 +1,25 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow users to read/write their own user document
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Allow users to read/write their own conversation sessions
+    match /conversations/{userId}/sessions/{sessionId} {
+      allow read, write: if request.auth != null && (request.auth.uid == userId || request.auth.token.email == userId);
+    }
+
+    // Allow users to read/write their own todos
+    match /todos/{userEmail}/user_todos/{todoId} {
+      allow read, write: if request.auth != null && request.auth.token.email == userEmail;
+    }
+
+    // Allow users to read/write their own personal facts/events
+    match /user_facts/{userEmail}/facts/{factId} {
+      allow read, write: if request.auth != null && request.auth.token.email == userEmail;
+    }
+  }
+}

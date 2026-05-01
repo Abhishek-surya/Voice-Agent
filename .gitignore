@@ -1,0 +1,59 @@
+# Dependencies
+node_modules/
+.firebase/
+dist/
+build/
+
+# Environment Variables & Secrets
+.env
+.env.*
+!.env.example
+
+# Firebase Admin SDK service account (contains private keys!)
+*-adminsdk*.json
+firebase-adminsdk*.json
+voice-agent-firebase-adminsdk.json
+
+# ==============================================================================
+# Python
+# ==============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ==============================================================================
+# macOS
+# ==============================================================================
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# ==============================================================================
+# IDEs & Editors
+# ==============================================================================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ==============================================================================
+# Logs
+# ==============================================================================
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
