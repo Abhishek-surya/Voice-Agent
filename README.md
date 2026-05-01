@@ -72,7 +72,3 @@ To deploy the entire project to Firebase:
 ```bash
 firebase deploy
 ```
-
-## License
-
-MIT
